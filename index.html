@@ -4,122 +4,18 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Портфоліо | [Ваше Ім'я]</title>
-    <!-- Chosen Palette: Глибокі нейтральні та акцентний бірюзовий (Deep Neutrals & Teal Accent) -->
-    <!-- Application Structure Plan: Односторінковий додаток (SPA) з чіткими секціями: Герой (з "вау" анімацією Canvas), Про мене, Навички (радар-діаграма), Проєкти (інтерактивна сітка) та Контакти. Навігація - це "липкий" хедер, що змінюється при скролі, з плавною прокруткою та мобільним меню. "Вау-ефект" досягається через контрастний темний "герой" з анімацією частинок, анімації появи секцій при прокрутці (IntersectionObserver) та 3D-ефекти при наведенні на картки проєктів. Ця структура є інтуїтивно зрозумілою для портфоліо, фокусується на візуальній привабливості та легкому сприйнятті інформації. -->
-    <!-- Visualization & Content Choices: Герой -> Анімований фон на Canvas для миттєвого "вау-ефекту". Навички -> Радар-діаграма (Chart.js) для візуально привабливого та зрозумілого порівняння компетенцій. Проєкти -> Інтерактивна CSS-сітка (Tailwind Grid) з картками, що мають 3D-трансформацію при наведенні (hover) для залучення. Анімації при скролі -> JS IntersectionObserver + CSS Transitions для плавної, кінематографічної подачі контенту в кожній секції. Текстові блоки для "Про мене" та "Контакти" для прямої комунікації. -->
-    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
-
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.7.1/chart.min.js"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;700;900&display=swap" rel="stylesheet">
 
-    <style>
-        body {
-            font-family: 'Inter', sans-serif;
-            overflow-x: hidden;
-        }
+    <link rel="stylesheet" href="styles/style.css">
 
-        #particle-canvas {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            z-index: 1;
-        }
-
-        .hero-content {
-            position: relative;
-            z-index: 2;
-        }
-
-        .chart-container {
-            position: relative;
-            width: 100%;
-            max-width: 600px;
-            margin-left: auto;
-            margin-right: auto;
-            height: 300px;
-            max-height: 400px;
-        }
-
-        @media (min-width: 768px) {
-            .chart-container {
-                height: 400px;
-                max-height: 500px;
-            }
-        }
-
-        .nav-link {
-            position: relative;
-            transition: color 0.3s ease;
-        }
-
-        .nav-link::after {
-            content: '';
-            position: absolute;
-            width: 0;
-            height: 2px;
-            bottom: -5px;
-            left: 50%;
-            transform: translateX(-50%);
-            background-color: #0d9488; /* teal-600 */
-            transition: width 0.3s ease;
-        }
-
-        .nav-link:hover::after,
-        .nav-link.active::after {
-            width: 100%;
-        }
-
-        .scroll-target {
-            opacity: 0;
-            transform: translateY(30px);
-            transition: opacity 0.8s cubic-bezier(0.165, 0.84, 0.44, 1), transform 0.8s cubic-bezier(0.165, 0.84, 0.44, 1);
-        }
-
-        .scroll-target.is-visible {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        .project-card {
-            transform-style: preserve-3d;
-            transition: transform 0.5s ease, box-shadow 0.5s ease;
-        }
-
-        .project-card:hover {
-            transform: perspective(1000px) rotateY(5deg) scale(1.03);
-            box-shadow: 0 20px 30px -10px rgba(0, 0, 0, 0.2);
-        }
-
-        .tag {
-            display: inline-block;
-            background-color: #f0fdfa; /* teal-50 */
-            color: #134e4a; /* teal-900 */
-            padding: 4px 12px;
-            border-radius: 9999px;
-            font-size: 0.75rem;
-            font-weight: 500;
-        }
-
-        .gemini-icon {
-            display: inline-block;
-            animation: sparkle 2s infinite ease-in-out;
-        }
-
-        @keyframes sparkle {
-            0%, 100% { transform: scale(1); opacity: 1; }
-            50% { transform: scale(1.3) rotate(15deg); opacity: 0.7; }
-        }
-    </style>
 </head>
 
 <body class="bg-neutral-100 text-neutral-800 antialiased">
 
-    <!-- ===== Хедер (Навігація) ===== -->
     <header id="header" class="fixed top-0 left-0 w-full z-50 transition-all duration-300">
         <div class="container mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex justify-between items-center h-20">
@@ -152,7 +48,6 @@
 
     <main>
 
-        <!-- ===== Секція "Герой" ===== -->
         <section id="home" class="h-screen w-full relative flex items-center justify-center text-center bg-neutral-900 text-neutral-100 overflow-hidden">
             <canvas id="particle-canvas"></canvas>
             <div class="hero-content space-y-6 max-w-3xl px-4">
@@ -173,7 +68,6 @@
             </div>
         </section>
 
-        <!-- ===== Секція "Про мене" ===== -->
         <section id="about" class="py-24 md:py-32 bg-neutral-100">
             <div class="container mx-auto px-4 sm:px-6 lg:px-8 max-w-6xl">
                 <div class="grid grid-cols-1 md:grid-cols-5 gap-12 items-center">
@@ -201,7 +95,6 @@
             </div>
         </section>
 
-        <!-- ===== Секція "Навички" ===== -->
         <section id="skills" class="py-24 md:py-32 bg-neutral-200">
             <div class="container mx-auto px-4 sm:px-6 lg:px-8 max-w-6xl text-center">
                 <div class="scroll-target">
@@ -216,7 +109,6 @@
             </div>
         </section>
 
-        <!-- ===== Секція "Проєкти" ===== -->
         <section id="projects" class="py-24 md:py-32 bg-neutral-100">
             <div class="container mx-auto px-4 sm:px-6 lg:px-8 max-w-7xl">
                 <div class="text-center mb-16 scroll-target">
@@ -304,7 +196,6 @@
             </div>
         </section>
 
-        <!-- ===== Секція "Контакти" ===== -->
         <section id="contact" class="py-24 md:py-32 bg-neutral-900 text-neutral-100">
             <div class="container mx-auto px-4 sm:px-6 lg:px-8 max-w-3xl text-center">
                 <div class="scroll-target">
@@ -312,30 +203,32 @@
                     <p class="text-lg md:text-xl text-neutral-300 mt-6 max-w-xl mx-auto">
                         Я завжди відкритий до нових проєктів. Введіть ваш запит нижче, або скористайтеся магією ✨ Gemini, щоб покращити його перед відправкою.
                     </p>
-                    
-                    <div class="mt-12 max-w-xl mx-auto text-left">
-                        <label for="contact-message" class="block text-sm font-medium text-neutral-300 mb-2">Ваше повідомлення:</label>
-                        <textarea id="contact-message" rows="6" class="w-full p-4 rounded-lg bg-neutral-800 text-neutral-100 border border-neutral-700 focus:ring-2 focus:ring-teal-500 focus:outline-none transition-all duration-300" placeholder="Напишіть тут ваші думки..."></textarea>
-                        
-                        <div class="flex flex-col sm:flex-row items-center justify-between mt-6 space-y-4 sm:space-y-0 sm:space-x-4">
-                            <button id="gemini-enhance-btn" class="w-full sm:w-auto flex items-center justify-center bg-white text-neutral-900 font-semibold px-6 py-3 rounded-lg shadow-lg hover:bg-neutral-200 transition-all duration-300 transform hover:scale-105 disabled:opacity-50 disabled:cursor-not-allowed">
-                                <span class="gemini-icon mr-2">✨</span> Покращити запит
-                            </button>
-                            
-                            <div id="gemini-loader" class="hidden w-8 h-8 border-4 border-dashed border-neutral-400 border-t-transparent rounded-full animate-spin"></div>
 
-                            <a id="send-email-btn" href="mailto:ваша.пошта@example.com?subject=Запит%20з%20портфоліо" class="w-full sm:w-auto inline-block text-center bg-teal-600 text-white text-lg font-semibold px-10 py-3 rounded-lg shadow-lg hover:bg-teal-700 transition-all duration-300 transform hover:scale-105">
-                                ✉️ Надіслати
-                            </a>
+                    <form id="contact-form" class="mt-12 space-y-6">
+                        <div>
+                            <input type="text" id="name" name="name" placeholder="Ваше Ім'я" required
+                                   class="w-full px-4 py-3 rounded-lg bg-neutral-800 text-neutral-100 border border-neutral-700 focus:border-teal-500 focus:outline-none">
                         </div>
-                    </div>
+                        <div>
+                            <input type="email" id="email" name="email" placeholder="Ваш Email" required
+                                   class="w-full px-4 py-3 rounded-lg bg-neutral-800 text-neutral-100 border border-neutral-700 focus:border-teal-500 focus:outline-none">
+                        </div>
+                        <div>
+                            <textarea id="message" name="message" rows="5" placeholder="Ваше Повідомлення" required
+                                      class="w-full px-4 py-3 rounded-lg bg-neutral-800 text-neutral-100 border border-neutral-700 focus:border-teal-500 focus:outline-none"></textarea>
+                        </div>
+                        <div>
+                            <button type="submit"
+                                    class="bg-teal-600 text-white font-semibold px-8 py-3 rounded-lg shadow-lg hover:bg-teal-700 transition-all duration-300 transform hover:scale-105">
+                                Відправити Повідомлення
+                            </button>
+                        </div>
                 </div>
             </div>
         </section>
 
     </main>
 
-    <!-- ===== Футер ===== -->
     <footer class="py-16 bg-neutral-900 text-neutral-400">
         <div class="container mx-auto px-4 sm:px-6 lg:px-8 text-center">
             <div class="flex justify-center space-x-8 mb-6">
@@ -349,327 +242,6 @@
         </div>
     </footer>
 
-
-    <script>
-        document.addEventListener('DOMContentLoaded', () => {
-            
-            const header = document.getElementById('header');
-            const menuToggle = document.getElementById('menu-toggle');
-            const menu = document.getElementById('menu');
-            const navLinks = document.querySelectorAll('.nav-link');
-            const sections = document.querySelectorAll('main section');
-            const particleCanvas = document.getElementById('particle-canvas');
-            const ctx = particleCanvas.getContext('2d');
-            let particlesArray;
-
-            const contactMessage = document.getElementById('contact-message');
-            const geminiEnhanceBtn = document.getElementById('gemini-enhance-btn');
-            const geminiLoader = document.getElementById('gemini-loader');
-            const sendEmailBtn = document.getElementById('send-email-btn');
-            const userEmail = "ваша.пошта@example.com"; // Замініть на вашу пошту
-
-            document.getElementById('current-year').textContent = new Date().getFullYear();
-
-            function setCanvasSize() {
-                particleCanvas.width = window.innerWidth;
-                particleCanvas.height = window.innerHeight;
-            }
-
-            class Particle {
-                constructor() {
-                    this.x = Math.random() * particleCanvas.width;
-                    this.y = Math.random() * particleCanvas.height;
-                    this.size = Math.random() * 2 + 1;
-                    this.speedX = Math.random() * 1 - 0.5;
-                    this.speedY = Math.random() * 1 - 0.5;
-                    this.color = 'rgba(255, 255, 255, 0.3)';
-                }
-                update() {
-                    if (this.x > particleCanvas.width || this.x < 0) {
-                        this.speedX = -this.speedX;
-                    }
-                    if (this.y > particleCanvas.height || this.y < 0) {
-                        this.speedY = -this.speedY;
-                    }
-                    this.x += this.speedX;
-                    this.y += this.speedY;
-                }
-                draw() {
-                    ctx.fillStyle = this.color;
-                    ctx.beginPath();
-                    ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
-                    ctx.fill();
-                }
-            }
-
-            function initParticles() {
-                particlesArray = [];
-                let numberOfParticles = (particleCanvas.height * particleCanvas.width) / 9000;
-                for (let i = 0; i < numberOfParticles; i++) {
-                    particlesArray.push(new Particle());
-                }
-            }
-
-            function animateParticles() {
-                ctx.clearRect(0, 0, particleCanvas.width, particleCanvas.height);
-                for (let i = 0; i < particlesArray.length; i++) {
-                    particlesArray[i].update();
-                    particlesArray[i].draw();
-                }
-                requestAnimationFrame(animateParticles);
-            }
-
-            setCanvasSize();
-            initParticles();
-            animateParticles();
-
-            window.addEventListener('resize', () => {
-                setCanvasSize();
-                initParticles();
-            });
-
-            window.addEventListener('scroll', () => {
-                if (window.scrollY > 50) {
-                    header.classList.add('bg-neutral-900/90', 'backdrop-blur-lg', 'shadow-lg');
-                } else {
-                    header.classList.remove('bg-neutral-900/90', 'backdrop-blur-lg', 'shadow-lg');
-                }
-            });
-
-            menuToggle.addEventListener('click', () => {
-                menu.classList.toggle('hidden');
-                menu.classList.toggle('flex');
-                
-                if (menu.classList.contains('flex')) {
-                    menuToggle.innerHTML = '<span class="text-3xl">✕</span>';
-                } else {
-                    menuToggle.innerHTML = '<span class="text-3xl">☰</span>';
-                }
-            });
-            
-            navLinks.forEach(link => {
-                link.addEventListener('click', (e) => {
-                    if (link.hash !== "") {
-                        e.preventDefault();
-                        const hash = link.hash;
-                        const targetSection = document.querySelector(hash);
-                        if (targetSection) {
-                            targetSection.scrollIntoView({
-                                behavior: 'smooth'
-                            });
-                        }
-                    }
-                    if (menu.classList.contains('flex')) {
-                        menu.classList.remove('flex');
-                        menu.classList.add('hidden');
-                        menuToggle.innerHTML = '<span class="text-3xl">☰</span>';
-                    }
-                });
-            });
-
-            const scrollObserver = new IntersectionObserver((entries) => {
-                entries.forEach(entry => {
-                    if (entry.isIntersecting) {
-                        entry.target.classList.add('is-visible');
-                    }
-                });
-            }, {
-                threshold: 0.1
-            });
-
-            document.querySelectorAll('.scroll-target').forEach(target => {
-                scrollObserver.observe(target);
-            });
-            
-            const navObserver = new IntersectionObserver((entries) => {
-                entries.forEach(entry => {
-                    if (entry.isIntersecting) {
-                        const id = entry.target.getAttribute('id');
-                        document.querySelectorAll('.nav-link').forEach(link => {
-                            link.classList.remove('active');
-                            if (link.getAttribute('href') === `#${id}`) {
-                                link.classList.add('active');
-                            }
-                        });
-                    }
-                });
-            }, {
-                rootMargin: '-50% 0px -50% 0px'
-            });
-
-            sections.forEach(section => {
-                navObserver.observe(section);
-            });
-
-            // --- Gemini API & Contact Form Logic ---
-
-            function updateSendButtonHref() {
-                if (!contactMessage || !sendEmailBtn) return;
-                
-                const message = encodeURIComponent(contactMessage.value);
-                sendEmailBtn.href = `mailto:${userEmail}?subject=Запит%20з%20портфоліо&body=${message}`;
-                
-                if (contactMessage.value.trim() === "") {
-                    geminiEnhanceBtn.disabled = true;
-                } else {
-                    geminiEnhanceBtn.disabled = false;
-                }
-            }
-
-            // Initial state
-            updateSendButtonHref();
-
-            if (contactMessage) {
-                contactMessage.addEventListener('input', updateSendButtonHref);
-            }
-
-            if (geminiEnhanceBtn) {
-                geminiEnhanceBtn.addEventListener('click', async () => {
-                    const currentMessage = contactMessage.value;
-                    if (!currentMessage.trim()) return;
-
-                    geminiEnhanceBtn.disabled = true;
-                    geminiLoader.classList.remove('hidden');
-                    
-                    try {
-                        const enhancedMessage = await callGeminiAPI(currentMessage);
-                        contactMessage.value = enhancedMessage;
-                        updateSendButtonHref();
-                        // Animate the textarea to show success
-                        contactMessage.classList.add('ring-2', 'ring-teal-500');
-                        setTimeout(() => {
-                            contactMessage.classList.remove('ring-2', 'ring-teal-500');
-                        }, 1500);
-                    } catch (error) {
-                        console.error('Error enhancing message with Gemini:', error);
-                        // Тут можна додати показ невеликого повідомлення про помилку
-                    } finally {
-                        geminiEnhanceBtn.disabled = false;
-                        geminiLoader.classList.add('hidden');
-                    }
-                });
-            }
-
-            async function callGeminiAPI(prompt, retries = 3, delay = 1000) {
-                const systemPrompt = "Ти - корисний помічник для сайту-портфоліо. Перепиши повідомлення користувача, щоб воно було більш чітким, професійним та лаконічним. Збережи мову оригіналу (українську). Відповідай ТІЛЬКИ переписаним текстом, без жодних привітань чи пояснень.";
-                
-                const apiKey = ""; // API ключ обробляється середовищем
-                const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=${apiKey}`;
-
-                const payload = {
-                    contents: [{ parts: [{ text: prompt }] }],
-                    systemInstruction: {
-                        parts: [{ text: systemPrompt }]
-                    },
-                };
-
-                try {
-                    const response = await fetch(apiUrl, {
-                        method: 'POST',
-                        headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify(payload)
-                    });
-
-                    if (!response.ok) {
-                        if (response.status === 429 && retries > 0) {
-                            // Експоненційна витримка
-                            await new Promise(resolve => setTimeout(resolve, delay));
-                            return callGeminiAPI(prompt, retries - 1, delay * 2);
-                        }
-                        throw new Error(`API error: ${response.statusText}`);
-                    }
-
-                    const result = await response.json();
-                    const candidate = result.candidates?.[0];
-
-                    if (candidate && candidate.content?.parts?.[0]?.text) {
-                        return candidate.content.parts[0].text.trim();
-                    } else {
-                        throw new Error('Invalid API response structure');
-                    }
-                } catch (error) {
-                    if (retries > 0) {
-                        await new Promise(resolve => setTimeout(resolve, delay));
-                        return callGeminiAPI(prompt, retries - 1, delay * 2);
-                    }
-                    console.error('Gemini API call failed after retries:', error);
-                    throw error; // Повторно кинути помилку після вичерпання спроб
-                }
-            }
-
-            // --- End of Gemini Logic ---
-
-
-            const skillsChartCtx = document.getElementById('skillsChart').getContext('2d');
-            const skillsChart = new Chart(skillsChartCtx, {
-                type: 'radar',
-                data: {
-                    labels: ['JavaScript (ES6+)', 'React / Next.js', 'Tailwind CSS', 'Node.js', 'UI/UX Дизайн', 'Figma', 'TypeScript'],
-                    datasets: [{
-                        label: 'Рівень володіння',
-                        data: [90, 85, 95, 75, 80, 88, 70],
-                        backgroundColor: 'rgba(13, 148, 136, 0.2)', // teal-600
-                        borderColor: 'rgba(13, 148, 136, 1)',
-                        borderWidth: 2,
-                        pointBackgroundColor: 'rgba(13, 148, 136, 1)',
-                        pointBorderColor: '#fff',
-                        pointHoverBackgroundColor: '#fff',
-                        pointHoverBorderColor: 'rgba(13, 148, 136, 1)'
-                    }]
-                },
-                options: {
-                    maintainAspectRatio: false,
-                    scales: {
-                        r: {
-                            angleLines: {
-                                color: 'rgba(0, 0, 0, 0.1)'
-                            },
-                            grid: {
-                                color: 'rgba(0, 0, 0, 0.1)'
-                            },
-                            pointLabels: {
-                                font: {
-                                    size: 14,
-                                    family: 'Inter, sans-serif'
-                                },
-                                color: '#404040' // neutral-700
-                            },
-                            ticks: {
-                                backdropColor: 'transparent',
-                                color: '#525252', // neutral-600
-                                font: {
-                                    size: 12
-                                },
-                                stepSize: 20,
-                                beginAtZero: true,
-                                max: 100,
-                                display: false
-                            }
-                        }
-                    },
-                    plugins: {
-                        legend: {
-                            display: false
-                        },
-                        tooltip: {
-                            enabled: true,
-                            backgroundColor: '#171717', // neutral-900
-                            titleFont: {
-                                size: 14,
-                                family: 'Inter, sans-serif'
-                            },
-                            bodyFont: {
-                                size: 12,
-                                family: 'Inter, sans-serif'
-                            },
-                            padding: 12,
-                            cornerRadius: 4
-                        }
-                    }
-                }
-            });
-        });
-
-    </script>
+    <script src="script.js" defer></script>
 </body>
 </html>
